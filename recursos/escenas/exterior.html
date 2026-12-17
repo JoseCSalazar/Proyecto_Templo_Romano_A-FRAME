@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Escena 3D - Templo Romano</title>
+  <!-- Librería A-Frame -->
+  <script src="https://aframe.io/releases/1.6.0/aframe.min.js"></script>
+  <!-- Script propio de interacción -->
+  <script src="../js/interaccion.js"></script>
+  <style>
+    canvas.a-canvas.a-mouse-cursor-hover.cursor-neutro:hover {
+      cursor: default;
+    }
+  </style>
+</head>
+<body>
+
+  <audio id="ambiente-pradera" src="../sonidos/815552__richwise__summer-meadow-houghton-lodge.mp3" loop preload="metadata"></audio>
+
+  <a-scene
+    loading-screen="dotsColor: #b5894c; backgroundColor: #2c241e"
+    shadow="type: pcfsoft"
+    sonido-pantalla-completa="audio: #ambiente-pradera; volumen: 0.7">
+
+    <!-- PRECARGA DE ACTIVOS LOCALES -->
+    <a-assets>
+      <img id="cielo-360" src="../texturas/flamingo_pan_4k.jpg">
+      <img id="terreno-color" src="../texturas/Terreno/suelo_mixto_color.jpg">
+      <img id="terreno-normal" src="../texturas/Terreno/suelo_mixto_normal.png">
+      <img id="terreno-rugosidad" src="../texturas/Terreno/suelo_mixto_rugosidad.png">
+      <img id="terreno-altura" src="../texturas/Terreno/suelo_mixto_altura.png">
+      <img id="marmol-color" src="../texturas/Marmol/floor_tiles_02_diff_2k.jpg">
+      <img id="marmol-normal" src="../texturas/Marmol/floor_tiles_02_nor_gl_2k.png">
+      <img id="marmol-rugosidad" src="../texturas/Marmol/floor_tiles_02_rough_2k.jpg">
+      <img id="marmol-altura" src="../texturas/Marmol/floor_tiles_02_disp_2k.png">
+      <a-mixin
+        id="pedestal-marmol"
+        geometry="primitive: box; width: 1; height: 0.65; depth: 1; segmentsWidth: 16; segmentsHeight: 12; segmentsDepth: 16"
+        shadow="cast: true; receive: true"
+        material="src: #marmol-color; normalMap: #marmol-normal; normalScale: 0.7 0.7;
+                  roughness: 1; roughnessMap: #marmol-rugosidad;
+                  displacementMap: #marmol-altura; displacementScale: 0.003; displacementBias: -0.0015">
+      </a-mixin>
+      <a-asset-item id="modelo-templo" src="../modelos/Imperial_Temple.glb"></a-asset-item>
+      <a-asset-item id="modelo-vasijas" src="../modelos/Amphora01.glb"></a-asset-item>
+      <a-asset-item id="modelo-vasija-2" src="../modelos/Amphora02.glb"></a-asset-item>
+      <a-asset-item id="modelo-vasija-3" src="../modelos/Amphora03.glb"></a-asset-item>
+      <a-asset-item id="modelo-lux-1" src="../modelos/Lux01.glb"></a-asset-item>
+      <a-asset-item id="modelo-lux-2" src="../modelos/Lux02.glb"></a-asset-item>
+    </a-assets>
+
+    <!-- ENTORNO 360° -->
+    <a-sky src="#cielo-360" position="0 60 0" rotation="0 -90 0"></a-sky>
+
+    <!-- ILUMINACIÓN EXTERIOR E INTERIOR -->
+    <a-entity light="type: hemisphere; color: #e1e9f8; groundColor: #a99583; intensity: 0.5"></a-entity>
+    <a-entity id="objetivo-sol" position="0 0 -7"></a-entity>
+    <a-entity
+      position="24.7 6 -41"
+      light="type: directional; color: #ffe1c1; intensity: 0.77; target: #objetivo-sol;
+             castShadow: true; shadowMapWidth: 2048; shadowMapHeight: 2048;
+             shadowCameraLeft: -24; shadowCameraRight: 24; shadowCameraTop: 22; shadowCameraBottom: -22;
+             shadowCameraNear: 0.5; shadowCameraFar: 105; shadowBias: -0.00035">
+    </a-entity>
+
+    <a-entity id="objetivo-luz-interior" position="0 1.66 -13.7"></a-entity>
+    <a-entity
+      position="0.45 7.2 -13.1"
+      light="type: spot; color: #ffe8c9; intensity: 5; target: #objetivo-luz-interior;
+             angle: 55; penumbra: 0.4; distance: 12; decay: 2;
+             castShadow: true; shadowMapWidth: 1024; shadowMapHeight: 1024;
+             shadowCameraNear: 0.35; shadowCameraFar: 12; shadowBias: -0.00045">
+    </a-entity>
+
+    <!-- SUELO DE PIEDRA Y CÉSPED -->
+    <a-entity
+      id="terreno"
+      rotation="-90 0 0"
+      geometry="primitive: terreno-circular; radius: 40"
+      shadow="cast: false; receive: true"
+      material="src: #terreno-color; repeat: 6.666667 6.666667; anisotropy: 8;
+                normalMap: #terreno-normal; normalTextureRepeat: 6.666667 6.666667;
+                roughness: 1; roughnessMap: #terreno-rugosidad; roughnessTextureRepeat: 6.666667 6.666667;
+                displacementMap: #terreno-altura; displacementTextureRepeat: 6.666667 6.666667;
+                displacementScale: 0.024; displacementBias: -0.012">
+    </a-entity>
+
+    <!-- SUJETO VIRTUAL (RIG + CÁMARA + CURSOR) -->
+    <a-entity id="rig" position="0 0 10">
+      <a-camera look-controls wasd-controls="acceleration: 20" recorrido-colisiones="templo: #templo; suelo: #terreno">
+        <!-- Cursor compatible con ratón (rayOrigin: mouse) y mirada -->
+        <a-cursor
+          color="#b5894c"
+          raycaster="objects: .interactivo"
+          cursor="rayOrigin: mouse">
+        </a-cursor>
+      </a-camera>
+    </a-entity>
+
+    <!-- MODELO PRINCIPAL: TEMPLO ROMANO -->
+    <!-- Ajusta position, rotation y scale según el tamaño real con el que exportaste desde Blender -->
+    <a-gltf-model
+      id="templo"
+      src="#modelo-templo"
+      position="0 -0.159 -12.5"
+      rotation="0 0 0"
+      scale="1 1 1"
+      class="interactivo"
+      shadow="cast: true; receive: true"
+      cursor-neutro>
+    </a-gltf-model>
+
+    <!-- Ficha del templo junto al marcador del pórtico -->
+    <a-plane
+      id="panel-templo"
+      position="1.65 1.72 3.25"
+      rotation="0 -20 0"
+      width="2.05"
+      height="0.38"
+      color="#2c241e"
+      opacity="0.9"
+      visible="false">
+      <a-text
+        value="TEMPLO ROMANO"
+        align="center"
+        color="#f6f3ee"
+        width="2.5"
+        position="0 0 0.02">
+      </a-text>
+      <a-plane data-descripcion position="0 -0.54 0" width="2.05" height="0.7" color="#2c241e" opacity="0.9" visible="false">
+        <a-text value="El templo se alza sobre un podio con escalinata frontal. El portico de columnas conduce a la sala principal del santuario." align="center" color="#f6f3ee" width="1.83" wrap-count="32" position="0 0 0.02"></a-text>
+      </a-plane>
+    </a-plane>
+
+    <!-- ÁNFORAS A LA IZQUIERDA DEL PASILLO INTERIOR -->
+    <a-entity position="-3.2 1.66 -11.85" rotation="0 55 0">
+      <a-entity mixin="pedestal-marmol" position="0 0.325 0"></a-entity>
+      <a-gltf-model
+        src="#modelo-vasijas"
+        position="-1.274 0.715 0.530"
+        class="interactivo"
+        shadow="cast: true; receive: true"
+        resaltado-hover
+        ficha-interactiva="panel: #panel-vasija-1">
+      </a-gltf-model>
+
+      <a-plane id="panel-vasija-1" position="0 2.17 0.64" width="1.2" height="0.36" color="#2c241e" visible="false">
+        <a-text value="ANFORA 01" align="center" color="#f6f3ee" width="2.1" position="0 0 0.02"></a-text>
+        <a-plane data-descripcion position="0 -0.42 0" width="1.2" height="0.48" color="#2c241e" visible="false">
+          <a-text value="Vasija de barro alta y estrecha, con asas cortas y base puntiaguda." align="center" color="#f6f3ee" width="1.05" wrap-count="21" position="0 0 0.02"></a-text>
+        </a-plane>
+      </a-plane>
+    </a-entity>
+
+    <a-entity position="-3.2 1.66 -14.45" rotation="0 55 0">
+      <a-entity mixin="pedestal-marmol" position="0 0.325 0"></a-entity>
+      <a-gltf-model
+        src="#modelo-vasija-2"
+        position="-1.287 0.772 -0.124"
+        class="interactivo"
+        shadow="cast: true; receive: true"
+        resaltado-hover
+        ficha-interactiva="panel: #panel-vasija-2">
+      </a-gltf-model>
+      <a-plane id="panel-vasija-2" position="0 2.17 0.64" width="1.2" height="0.36" color="#2c241e" visible="false">
+        <a-text value="ANFORA 02" align="center" color="#f6f3ee" width="2.1" position="0 0 0.02"></a-text>
+        <a-plane data-descripcion position="0 -0.42 0" width="1.2" height="0.48" color="#2c241e" visible="false">
+          <a-text value="Vasija de cuello largo, con dos asas alargadas y una base en punta." align="center" color="#f6f3ee" width="1.05" wrap-count="21" position="0 0 0.02"></a-text>
+        </a-plane>
+      </a-plane>
+    </a-entity>
+
+    <a-entity position="-3.2 1.66 -17.05" rotation="0 55 0">
+      <a-entity mixin="pedestal-marmol" position="0 0.325 0"></a-entity>
+      <a-gltf-model
+        src="#modelo-vasija-3"
+        position="-1.236 0.65 -1.379"
+        class="interactivo"
+        shadow="cast: true; receive: true"
+        resaltado-hover
+        ficha-interactiva="panel: #panel-vasija-3">
+      </a-gltf-model>
+      <a-plane id="panel-vasija-3" position="0 2.54 0.64" width="1.2" height="0.36" color="#2c241e" visible="false">
+        <a-text value="ANFORA 03" align="center" color="#f6f3ee" width="2.1" position="0 0 0.02"></a-text>
+        <a-plane data-descripcion position="0 -0.42 0" width="1.2" height="0.48" color="#2c241e" visible="false">
+          <a-text value="Vasija de cuerpo abombado, con dos asas curvas y boca ancha." align="center" color="#f6f3ee" width="1.05" wrap-count="21" position="0 0 0.02"></a-text>
+        </a-plane>
+      </a-plane>
+    </a-entity>
+
+    <!-- BRASERO Y PEBETERO A LA DERECHA, CENTRADOS ENTRE LAS ÁNFORAS -->
+    <a-entity position="3.2 1.66 -13.15" rotation="0 -55 0">
+      <a-entity mixin="pedestal-marmol" position="0 0.325 0"></a-entity>
+      <a-gltf-model
+        src="#modelo-lux-2"
+        position="0 -0.89 0"
+        class="interactivo"
+        shadow="cast: true; receive: true"
+        resaltado-hover
+        ficha-interactiva="panel: #panel-lux-2">
+      </a-gltf-model>
+      <a-plane id="panel-lux-2" position="0 2.24 0.64" width="1.2" height="0.36" color="#2c241e" visible="false">
+        <a-text value="BRASERO COLGANTE" align="center" color="#f6f3ee" width="2.1" position="0 0 0.02"></a-text>
+        <a-plane data-descripcion position="0 -0.42 0" width="1.2" height="0.48" color="#2c241e" visible="false">
+          <a-text value="Cuenco colgante de tono dorado, suspendido por tres cadenas." align="center" color="#f6f3ee" width="1.05" wrap-count="21" position="0 0 0.02"></a-text>
+        </a-plane>
+      </a-plane>
+    </a-entity>
+
+    <a-entity position="3.2 1.66 -15.75" rotation="0 -55 0">
+      <a-entity mixin="pedestal-marmol" position="0 0.325 0"></a-entity>
+      <a-gltf-model
+        src="#modelo-lux-1"
+        position="0 0.65 -1.899"
+        class="interactivo"
+        shadow="cast: true; receive: true"
+        resaltado-hover
+        ficha-interactiva="panel: #panel-lux-1">
+      </a-gltf-model>
+      <a-plane id="panel-lux-1" position="0 1.94 0.64" width="1.2" height="0.36" color="#2c241e" visible="false">
+        <a-text value="PEBETERO DE PIE" align="center" color="#f6f3ee" width="2.1" position="0 0 0.02"></a-text>
+        <a-plane data-descripcion position="0 -0.42 0" width="1.2" height="0.48" color="#2c241e" visible="false">
+          <a-text value="Cuenco circular elevado sobre un soporte de tres patas con base clara." align="center" color="#f6f3ee" width="1.05" wrap-count="21" position="0 0 0.02"></a-text>
+        </a-plane>
+      </a-plane>
+    </a-entity>
+
+    <!-- MARCADOR DE TELETRANSPORTE AL PÓRTICO -->
+    <a-cylinder
+      position="0 0.05 4"
+      radius="0.45"
+      height="0.08"
+      color="#3a7ca5"
+      class="interactivo"
+      resaltado-hover
+      ficha-interactiva="panel: #panel-templo; automatica: true"
+      ir-a-punto="destino: 0 1.66 -7.15">
+      <a-text value="Ir al Portico" align="center" position="0 0.6 0" color="#ffffff" width="3"></a-text>
+    </a-cylinder>
+
+  </a-scene>
+
+</body>
+</html>
