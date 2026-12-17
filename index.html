@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Museo Virtual: Templo Romano en A-Frame</title>
+  <link rel="stylesheet" href="recursos/css/estilos.css">
+</head>
+<body>
+
+  <header class="cabecera">
+    <div class="contenedor">
+      <h1>Museo Virtual: Interpretación del Templo Romano</h1>
+      <p class="subtitulo">Exploración espacial en Realidad Mixta mediante WebGL y A-Frame</p>
+      <nav class="menu">
+        <a href="#introduccion">Introducción</a>
+        <a href="#visor-3d">Visita Virtual 3D</a>
+        <a href="#catalogo">Catálogo de Piezas</a>
+        <a href="#ficha-tecnica">Ficha Técnica y Licencias</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="contenedor">
+
+    <!-- SECCIÓN 1: INTRODUCCIÓN -->
+    <section id="introduccion" class="bloque">
+      <h2>1. Contexto Histórico y Arquitectónico</h2>
+      <p>
+        El templo romano constituye uno de los ejes arquitectónicos fundamentales de la ciudad clásica.
+        A diferencia de la tradición griega, suele erigirse sobre un podio elevado con escalinata frontal
+        única, priorizando la vista principal hacia el foro y destacando su pórtico de columnas.
+      </p>
+      <p>
+        Esta plataforma combina la divulgación histórica en formato hipertexto con una experiencia
+        interactiva de <strong>Realidad Virtual de escritorio (Desktop VR)</strong> que permite examinar
+        el volumen, la escala y las piezas asociadas en tiempo real.
+      </p>
+    </section>
+
+    <!-- SECCIÓN 2: VISOR 3D -->
+    <section id="visor-3d" class="bloque">
+      <h2>2. Recorrido Virtual Interactivo (A-Frame)</h2>
+      <p class="instrucciones">
+        <strong>Controles:</strong> Arrastra con el ratón para mirar alrededor (360°), usa las teclas
+        <code>W A S D</code> o las flechas para desplazarte. Señala una pieza para ver su nombre
+        y haz <strong>clic</strong> para abrir o cerrar su descripción. Acércate al marcador azul para leer la ficha del templo
+        y haz clic en el marcador para ir al pórtico.
+      </p>
+      <div class="marco-visor">
+        <iframe
+          id="escena-aframe"
+          src="recursos/escenas/exterior.html"
+          title="Escena 3D del Templo Romano"
+          allow="autoplay"
+          allowfullscreen>
+        </iframe>
+      </div>
+    </section>
+
+    <!-- SECCIÓN 3: CATÁLOGO DE PIEZAS -->
+    <section id="catalogo" class="bloque">
+      <h2>3. Catálogo de Elementos y Piezas</h2>
+      <div class="rejilla-catalogo">
+        <article class="tarjeta">
+          <h3>Templo Romano (Estructura Principal)</h3>
+          <p>
+            Edificio próstilo con podio escalonado, pórtico de columnas, frontón triangular
+            y cella interior. Modelo optimizado en Blender a 37.000 cuadriláteros y texturas WebP/JPEG.
+          </p>
+        </article>
+        <article class="tarjeta">
+          <h3>Vasijas Ceremoniales</h3>
+          <p>
+            Recipientes cerámicos vinculados a libaciones y ofrendas rituales en el entorno del atrio.
+            Dispuestas sobre pedestales interactivos dentro de la escena 3D para su inspección.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <!-- SECCIÓN 4: FICHA TÉCNICA Y PROPIEDAD INTELECTUAL -->
+    <section id="ficha-tecnica" class="bloque">
+      <h2>4. Ficha Técnica y Propiedad Intelectual</h2>
+      <ul>
+        <li><strong>Autoría del proyecto:</strong> Jose Carlos Salazar Calderón (Grado Multimedia - UOC).</li>
+        <li><strong>Tecnologías:</strong> HTML5, CSS3, JavaScript y A-Frame (WebGL).</li>
+        <li><strong>Optimización:</strong> Compresión glTF (.glb) y ajuste de materiales PBR en Blender.</li>
+      </ul>
+
+      <h3>Créditos y licencias de recursos de terceros (uso académico)</h3>
+      <ul>
+        <li><strong>Templo Romano (Caesareum):</strong> MagicCGIStudios | TurboSquid | TurboSquid Standard License (sin redistribución abierta)</li>
+        <li><strong>Vasijas y objetos:</strong> Albert Gregl | TurboSquid | TurboSquid Standard License (sin redistribución abierta)</li>
+        <li><strong>Texturas Rocky Terrain 02 y 03:</strong> Amal Kumar | Poly Haven | CC0 1.0 (Dominio Público)</li>
+        <li><strong>Textura Floor Tiles 02:</strong> Rob Tuytel | Poly Haven | CC0 1.0 (Dominio Público)</li>
+        <li><strong>HDRI 360° Flamingo Pan:</strong> Dimitrios Savva &amp; Jarod Guest | Poly Haven | CC0 1.0 (Dominio Público)</li>
+        <li><strong>Audio ambiente Summer meadow - Houghton Lodge:</strong> richwise | Freesound | CC0 (Dominio Público)</li>
+      </ul>
+
+      <p><strong>Nota sobre IA y autoría propia:</strong> La optimización de modelos y materiales en Blender y el montaje del proyecto son de elaboración propia, con apoyo de herramientas de inteligencia artificial para la estructuración del código base y la documentación.</p>
+    </section>
+
+  </main>
+
+  <footer class="pie">
+    <p>Práctica de Realidad Virtual / Realidad Mixta — Jose Carlos Salazar Calderón</p>
+  </footer>
+
+</body>
+</html>
